@@ -270,6 +270,69 @@ class ChatCompletionResponse(BaseModel):
 
 
 # =============================================================================
+# Responses API
+# =============================================================================
+
+
+class ResponseInputMessage(BaseModel):
+    """Input message for the Responses API."""
+
+    role: str = "user"
+    content: str | list[ContentPart] | list[dict] | None = None
+
+
+class ResponsesRequest(BaseModel):
+    """Request for OpenAI Responses API compatibility."""
+
+    model: str = "default"
+    input: str | list[ResponseInputMessage] | list[dict]
+    instructions: str | None = None
+    temperature: float | None = None
+    top_p: float | None = None
+    max_output_tokens: int | None = None
+    stream: bool = False
+    stop: str | list[str] | None = None
+    timeout: float | None = None
+
+
+class ResponseOutputContent(BaseModel):
+    """Content item in a Responses API output message."""
+
+    type: str = "output_text"
+    text: str
+
+
+class ResponseOutputMessage(BaseModel):
+    """Assistant message in a Responses API output."""
+
+    type: str = "message"
+    role: str = "assistant"
+    content: list[ResponseOutputContent]
+    finish_reason: str | None = "stop"
+
+
+class ResponsesUsage(BaseModel):
+    """Token usage for a Responses API response."""
+
+    input_tokens: int = 0
+    output_tokens: int = 0
+    total_tokens: int = 0
+
+
+class ResponsesResponse(BaseModel):
+    """Response for OpenAI Responses API compatibility."""
+
+    id: str = Field(default_factory=lambda: f"resp_{uuid.uuid4().hex[:8]}")
+    object: str = "response"
+    created_at: int = Field(default_factory=lambda: int(time.time()))
+    status: str = "completed"
+    model: str
+    output: list[ResponseOutputMessage]
+    output_text: str = ""
+    usage: ResponsesUsage = Field(default_factory=ResponsesUsage)
+
+
+# =============================================================================
 # Text Completion
 # =============================================================================
 

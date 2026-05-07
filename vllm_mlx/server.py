@@ -675,6 +675,7 @@ from .routes.embeddings import router as _embeddings_router
 from .routes.health import router as _health_router
 from .routes.mcp_routes import router as _mcp_router
 from .routes.models import router as _models_router
+from .routes.responses import router as _responses_router
 
 app.include_router(_health_router)
 app.include_router(_models_router)
@@ -684,6 +685,7 @@ app.include_router(_anthropic_router)
 app.include_router(_embeddings_router)
 app.include_router(_mcp_router)
 app.include_router(_audio_router)
+app.include_router(_responses_router)
 
 
 # =============================================================================
